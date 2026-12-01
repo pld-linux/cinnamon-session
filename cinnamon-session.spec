@@ -1,18 +1,18 @@
-%define	translations_version	6.6.2
+%define	translations_version	6.8.2
 
 Summary:	Session support tools for the Cinnamon desktop environment
 Summary(pl.UTF-8):	Programy obsługujęce sesję dla środowiska graficznego Cinnamon
 Name:		cinnamon-session
-Version:	6.6.3
+Version:	6.8.0
 Release:	1
 License:	GPL v2+
 Group:		X11/Applications
 #Source0Download: https://github.com/linuxmint/cinnamon-session/tags
 Source0:	https://github.com/linuxmint/cinnamon-session/archive/%{version}/%{name}-%{version}.tar.gz
-# Source0-md5:	880014455b6885d366071ad0e0ecc683
+# Source0-md5:	8fa533f516e973540cce29bbb9360dc1
 #Source1Download: https://github.com/linuxmint/cinnamon-translations/tags
 Source1:	https://github.com/linuxmint/cinnamon-translations/archive/%{translations_version}/cinnamon-translations-%{translations_version}.tar.gz
-# Source1-md5:	56b012e29677ac11d2f208caed30c8d6
+# Source1-md5:	c9e8d97a5e2a6c37e085873d79a87fbe
 URL:		https://github.com/linuxmint/cinnamon-session
 BuildRequires:	OpenGL-devel
 BuildRequires:	cinnamon-desktop-devel >= 6.0.0
@@ -41,11 +41,11 @@ BuildRequires:	xorg-lib-libXrender-devel
 BuildRequires:	xorg-lib-libXtst-devel
 BuildRequires:	xorg-lib-xtrans-devel
 BuildRequires:	xz
-Requires:	glib2 >= 1:2.37.3
-Requires:	cinnamon-desktop >= 6.0.0
-Requires:	cinnamon-settings-daemon >= 5.8.0
-Requires:	gtk+3 >= 3.0.0
-Requires:	xapps >= 1.0.4
+Requires:	glib2%{?_isa} >= 1:2.37.3
+Requires:	cinnamon-desktop%{?_isa} >= 6.0.0
+Requires:	cinnamon-settings-daemon%{?_isa} >= 5.8.0
+Requires:	gtk+3%{?_isa} >= 3.0.0
+Requires:	xapps%{?_isa} >= 1.0.4
 BuildRoot:	%{tmpdir}/%{name}-%{version}-root-%(id -u -n)
 
 %description
@@ -112,6 +112,12 @@ fi
 %attr(755,root,root) %{_libexecdir}/cinnamon-session-check-accelerated-helper
 %{_datadir}/glib-2.0/schemas/org.cinnamon.SessionManager.gschema.xml
 %{_datadir}/cinnamon-session
+%dir %{systemduserunitdir}/app-cinnamon-.scope.d
+%{systemduserunitdir}/app-cinnamon-.scope.d/app-override.scope.conf
+%{systemduserunitdir}/cinnamon-session.target
+# XXX: should dir be in systemd-units?
+%dir %{systemduserunitdir}/dbus.service.d
+%{systemduserunitdir}/dbus.service.d/dbus-override.service.conf
 %{_iconsdir}/hicolor/*x*/apps/cinnamon-session-properties.png
 %{_iconsdir}/hicolor/scalable/apps/cinnamon-session-properties.svg
 %{_mandir}/man1/cinnamon-session.1*
